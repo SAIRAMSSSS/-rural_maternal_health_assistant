@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  mama-safe:
+    build: 
+      context: ..
+      dockerfile: deployment/Dockerfile
+    ports:
+      - "80:80"      # Frontend
+      - "8000:8000"  # Backend API
+    volumes:
+      - ./data:/app/data  # Persist database
+      - ../models:/app/models:ro  # Mount models
+    environment:
+      - MODEL_PATH=/app/models/medgemma-4b-it-q4_k_m.gguf
+      - DB_PATH=/app/data/mamasafe.db
+      - ENVIRONMENT=production
+    restart: unless-stopped
+
+  # Optional: Add watchtower for auto-updates
+  watchtower:
+    image: containrrr/watchtower
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: --interval 3600 mama-safe
+    restart: unless-stopped

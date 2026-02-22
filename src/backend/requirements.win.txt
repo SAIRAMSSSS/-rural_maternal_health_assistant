@@ -1,0 +1,25 @@
+# MAMA-SAFE Backend Dependencies (Windows)
+
+# Web Framework
+fastapi>=0.100.0
+uvicorn>=0.20.0
+python-multipart
+
+# Model Inference (Optional/Fallback)
+# llama-cpp-python  <-- Uncomment if you have Visual Studio Build Tools & CMake installed
+
+# Data & Security
+pydantic>=2.0.0
+# sqlcipher3 skipped on Windows
+cryptography>=41.0.0
+
+# Utilities
+numpy>=1.24.0
+python-dotenv
+
+# Testing
+pytest
+httpx
+
+# Production (Skipped gunicorn on Windows)
+# waitress  <-- Alternative for Windows production if needed
